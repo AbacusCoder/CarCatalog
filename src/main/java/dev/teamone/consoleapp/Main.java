@@ -19,6 +19,9 @@ public class Main {
                 .addCommand("load mocks", new LoadMocksCommand(appModel))
                 .addCommand("print", new PrintCarsCommand(appModel))
                 .addCommand("add", new AddCarCommand(carValidator, appModel))
+                .addCommand("erase", new EraseCommand(appModel))
+                .addCommand("count by producer", new CountByProducerCommand(appModel))
+                .addCommand("count by price", new CountByPriceCommand(appModel))
                 .run();
     }
 }
