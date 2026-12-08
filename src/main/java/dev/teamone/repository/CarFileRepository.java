@@ -37,28 +37,38 @@ public class CarFileRepository implements CarRepository{
         return cars;
     }
 
-    public List<Car> read(Path path, int limit) throws IOException {
-        List<Car> cars = new CustomCarList();
+    public int read(Path path, List<Car> cars, int start, int limit) throws IOException {
+    if (limit <= 0) {
+        throw new IllegalArgumentException("Limit must be greater than 0");
+    }
 
-        if(limit <= 0){
-            throw new IllegalArgumentException("Limit must be greater than 0"); 
-        }
+    if(cars == null){
+        throw new IllegalArgumentException("Cars list is null");
+    }
 
-        try(Stream<String> linesCar = Files.lines(path)) {
-    
-            linesCar.map(carStr -> deserialize(carStr))
-            .filter(carOpt -> !carOpt.isEmpty())
-            .map(carOpt -> carOpt.get())
+    int sizeBefore = cars.size();
+
+    try (Stream<String> linesCar = Files.lines(path)) {
+        linesCar
+            .map(this::deserialize)
+            .flatMap(Optional::stream)
             .filter(car -> {
                 validator.validate(car);
                 return validator.isValid();
             })
+            .skip(start)
             .limit(limit)
-            .forEach(car -> cars.add(car));
-        }
-
-        return cars;
+            .forEach(cars::add);
     }
+
+    int read = cars.size() - sizeBefore;
+
+    if (read < limit) {
+        return -1; 
+    }
+    return start + read; 
+}
+
 
     public void writeAll(Path path, List<Car> cars) throws IOException{
 
