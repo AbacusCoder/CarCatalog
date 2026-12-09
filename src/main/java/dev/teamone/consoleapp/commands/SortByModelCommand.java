@@ -25,7 +25,7 @@ public class SortByModelCommand implements AppComand {
     public void execute() {
         var sortByModel = new BubbleSortWithComparator(appModel);
         //appModel.getCars().sort(Comparator.comparing(Car::producer)); // Встроенная сортировка, ради теста.
-        sortByModel.BubbleSort(appModel.getCars(), Comparator.comparing(Car::model));
+        sortByModel.BubbleSort(appModel.getCars(), Comparator.comparing(Car::model, String.CASE_INSENSITIVE_ORDER));
     }
 }
 

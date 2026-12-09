@@ -12,13 +12,13 @@ public class BubbleSortWithComparator {
     }
 
 
-    public static <Car> void BubbleSort(List<Car> list, Comparator<? super Car> comparator) {
+    public static <T> void BubbleSort(List<T> list, Comparator<? super T> comparator) {
         int n=list.size();
         for (int i = 0; i < n - 1; i++) {
             boolean swapped = false;
             for (int j = 0; j < n - 1 - i; j++) {
-                Car left = list.get(j);
-                Car right = list.get(j+1);
+                T left = list.get(j);
+                T right = list.get(j+1);
 
                 if (comparator.compare(left, right) > 0) {
                     list.set(j, right);
