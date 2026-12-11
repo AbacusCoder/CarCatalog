@@ -7,7 +7,7 @@ import dev.teamone.core.CarValidatorImpl;
 
 public class Main {
     private static final CarValidator carValidator = new CarValidatorImpl();
-    static void main() {
+    public static void main(String[] args) {
         System.out.println("Введите 'help' для получения списка команд");
 
         AppModel appModel = new AppModel(new CustomCarList());
@@ -22,6 +22,7 @@ public class Main {
                 .addCommand("erase", new EraseCommand(appModel))
                 .addCommand("count by producer", new CountByProducerCommand(appModel))
                 .addCommand("count by price", new CountByPriceCommand(appModel))
+                .addCommand("sort even prices", new SortEvenPriceCommand(appModel))
                 .run();
     }
 }
