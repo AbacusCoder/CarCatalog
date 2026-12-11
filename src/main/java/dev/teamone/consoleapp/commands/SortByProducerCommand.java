@@ -18,14 +18,16 @@ public class SortByProducerCommand implements AppComand {
 
     @Override
     public String getDescription() {
-        return "Выводит в консоль все автомобили, отсортированные по Производителю";
+        return "Сортирует список автомобилей по Производителю";
     }
 
     @Override
     public void execute() {
         var sortByModel = new BubbleSortWithComparator(appModel);
-        //appModel.getCars().sort(Comparator.comparing(Car::producer)); // Встроенная сортировка, ради теста.
-        sortByModel.BubbleSort(appModel.getCars(), Comparator.comparing(Car::producer, String.CASE_INSENSITIVE_ORDER));
+        sortByModel.BubbleSort(appModel.getCars(), Comparator
+                .comparing(Car::producer, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Car::model, String.CASE_INSENSITIVE_ORDER)
+                .thenComparingInt(Car::price));
     }
 }
 

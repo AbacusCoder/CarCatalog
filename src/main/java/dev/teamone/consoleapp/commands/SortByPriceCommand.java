@@ -15,13 +15,15 @@ public class SortByPriceCommand implements AppComand {
     }
     @Override
     public String getDescription() {
-        return "Выводит в консоль все автомобили, отсортированные по цене";
+        return "Сортирует список автомобилей по цене";
     }
 
     @Override
     public void execute() {
         var sortByPrice = new BubbleSortWithComparator(appModel);
-        //appModel.getCars().sort(Comparator.comparing(Car::producer)); // Встроенная сортировка, ради теста.
-        sortByPrice.BubbleSort(appModel.getCars(), Comparator.comparing(Car::price));
+        sortByPrice.BubbleSort(appModel.getCars(), Comparator
+                .comparing(Car::price)
+                .thenComparing(Car::producer, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Car::model, String.CASE_INSENSITIVE_ORDER));
     }
 }
