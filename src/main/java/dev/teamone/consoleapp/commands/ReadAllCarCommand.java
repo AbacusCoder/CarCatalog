@@ -13,22 +13,23 @@ import java.nio.file.InvalidPathException;
 public class ReadAllCarCommand implements AppComand {
     private final CarRepository carRepository;
     private final AppModel appModel; 
-    private final Scanner scanner;
 
-    public ReadAllCarCommand(CarRepository carRepository, AppModel appModel, Scanner scanner){
+    public ReadAllCarCommand(CarRepository carRepository, AppModel appModel){
         this.carRepository = carRepository;
         this.appModel = appModel;
-        this.scanner = scanner;
     }
 
     public String getDescription(){
-        return "Read all cars from file";
+        return "Читает все машины из файла";
     }
 
 
     public void execute(){
 
         try{
+
+            Scanner scanner = new Scanner(System.in);
+
             System.out.println("Enter the path to the file");
 
             String pathStr = scanner.nextLine().trim();

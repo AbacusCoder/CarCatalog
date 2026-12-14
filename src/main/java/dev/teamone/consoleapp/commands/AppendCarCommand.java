@@ -11,24 +11,24 @@ import java.lang.IllegalArgumentException;
 import java.nio.file.InvalidPathException;
 import java.util.List;
 
-public class AppendCar implements AppComand {
+public class AppendCarCommand implements AppComand {
     private final CarRepository carRepository;
     private final AppModel appModel;
-    private final Scanner scanner;
 
 
-    public AppendCar(CarRepository carRepository, AppModel appModel, Scanner scanner) {
+    public AppendCarCommand(CarRepository carRepository, AppModel appModel) {
         this.carRepository = carRepository;
         this.appModel = appModel;
-        this.scanner = scanner;
     }
 
     public String getDescription() {
-        return "Append a car to the file";
+        return "Добавляет введенную машину в файл";
     }
 
     public void execute(){
         try{
+
+            Scanner scanner = new Scanner(System.in);
 
             List<Car> cars = appModel.getCars();
 

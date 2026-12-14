@@ -1,0 +1,100 @@
+package dev.teamone.core;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.util.List;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+
+import dev.teamone.consoleapp.CustomCarList;
+import dev.teamone.consoleapp.commands.WriteAllCarCommand;
+import dev.teamone.repository.CarRepository;
+
+public class WriteAllCarCommandTest {
+
+    private final InputStream originalIn = System.in;
+
+    @AfterEach
+    void restoreSystemIn() {
+        System.setIn(originalIn);
+    }
+
+    private void feedInput(String input) {
+        System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
+    }
+
+    @Test
+    public void testExecute_verifyWriteAll() throws IOException {
+        Car carA = new CarBuilder()
+            .setCarModel("MMM")
+            .setCarProducer("LADA")
+            .setCarPrice(100_000_000)
+            .build();
+
+        feedInput("/test\n");
+
+        CarRepository repository = mock(CarRepository.class);
+
+        List<Car> testList = new CustomCarList();
+        testList.add(carA);
+        AppModel appModel = new AppModel(testList);
+
+        WriteAllCarCommand writeAll = new WriteAllCarCommand(repository, appModel);
+
+        writeAll.execute();
+
+        verify(repository).writeAll(Path.of("/test"), testList);
+    }
+
+    @Test
+    public void testExecute_CheckIOExceptionCatch() throws IOException {
+        feedInput("/test\n");
+
+        CarRepository repository = mock(CarRepository.class);
+        doThrow(new IOException("test")).when(repository).writeAll(any(), any());
+
+        Car carA = new CarBuilder()
+            .setCarModel("MMM")
+            .setCarProducer("LADA")
+            .setCarPrice(100_000_000)
+            .build();
+
+        List<Car> testList = new CustomCarList();
+        testList.add(carA);
+
+        AppModel appModel = new AppModel(testList);
+
+        WriteAllCarCommand writeAll = new WriteAllCarCommand(repository, appModel);
+
+        writeAll.execute();
+
+        verify(repository).writeAll(any(), any());
+    }
+
+    @Test
+    public void testExecute_EmptyListCars() throws IOException {
+        feedInput("/test\n");
+
+        CarRepository repository = mock(CarRepository.class);
+
+        List<Car> testList = new CustomCarList();
+
+        AppModel appModel = new AppModel(testList);
+
+        WriteAllCarCommand writeAll = new WriteAllCarCommand(repository, appModel);
+
+        writeAll.execute();
+
+        verify(repository, never()).writeAll(any(), any());
+    }
+}

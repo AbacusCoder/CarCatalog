@@ -13,20 +13,20 @@ import dev.teamone.core.AppModel;
 public class AppendAllCarCommand implements AppComand {
     private final CarRepository carRepository;
     private final AppModel appModel;
-    private final Scanner scanner;
 
-    public AppendAllCarCommand(CarRepository carRepository, AppModel appModel, Scanner scanner){
+    public AppendAllCarCommand(CarRepository carRepository, AppModel appModel){
         this.carRepository = carRepository;
         this.appModel = appModel;
-        this.scanner = scanner;
     }
 
     public String getDescription(){
-        return "Append all cars to file";
+        return "Добавляем все машины в файл";
     }
 
     public void execute(){
         try{
+
+            Scanner scanner = new Scanner(System.in);
 
             if(appModel.getCars().isEmpty()){
                 System.out.println("No cars available to append.");

@@ -16,20 +16,20 @@ import java.nio.file.InvalidPathException;
 public class WriteAllCarCommand implements AppComand {
     private final CarRepository carRepository;
     private final AppModel appModel;
-    private final Scanner scanner;
 
-    public WriteAllCarCommand(CarRepository carRepository, AppModel appModel,Scanner scanner){
+    public WriteAllCarCommand(CarRepository carRepository, AppModel appModel){
         this.carRepository = carRepository;
         this.appModel = appModel;
-        this.scanner = scanner;
     }
 
     public String getDescription(){
-        return "Write one or more cars to file and file rewrite";
+        return "Пишет список машин в файл и перезаписывает файл";
     }
 
     public void execute(){
         try{
+
+            Scanner scanner = new Scanner(System.in);
 
             List<Car> cars = appModel.getCars();
 

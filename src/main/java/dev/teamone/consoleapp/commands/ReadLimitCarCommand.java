@@ -4,7 +4,6 @@ import dev.teamone.repository.CarRepository;
 import dev.teamone.consoleapp.CustomCarList;
 
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -17,22 +16,23 @@ import java.nio.file.InvalidPathException;
 public class ReadLimitCarCommand implements AppComand {
     private final CarRepository carRepository;
     private final AppModel appModel;
-    private final Scanner scanner;
     private int lastLimit = 0;
     private Path lastPath;
 
-    public ReadLimitCarCommand(CarRepository carRepository, AppModel appModel, Scanner scanner) {
+    public ReadLimitCarCommand(CarRepository carRepository, AppModel appModel) {
         this.carRepository = carRepository;
         this.appModel = appModel;
-        this.scanner = scanner;
     }
 
     public String getDescription() {
-        return "Read one or more cars from file";
+        return "Читает введенное кол - во строк записей машин";
     }
 
     public void execute() {
         try {
+
+            Scanner scanner = new Scanner(System.in);
+
             System.out.println("Enter the path to the file:");
             Path path = Path.of(scanner.nextLine().trim());
 
