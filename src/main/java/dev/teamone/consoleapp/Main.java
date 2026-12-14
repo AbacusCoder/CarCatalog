@@ -28,6 +28,7 @@ public class Main {
                 .addCommand("write cars to file", new WriteAllCarCommand(repository, appModel))
                 .addCommand("append car to file", new AppendCarCommand(repository, appModel))
                 .addCommand("append cars to file", new AppendAllCarCommand(repository, appModel))
+                .addCommand("generate random cars", new GenerateRandomCarsCommand(appModel))
                 .run();
     }
 }
