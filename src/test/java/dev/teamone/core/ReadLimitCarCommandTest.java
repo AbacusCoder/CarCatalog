@@ -6,10 +6,10 @@ import dev.teamone.repository.CarRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
-import static org.assertj.core.api.Assertions.assertThat;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.IOException;
@@ -65,8 +65,8 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n1\ny\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(1);
-        assertThat(appModel.getCars()).containsExactly(testCarB);
+        assertEquals(1, appModel.getCars().size());
+        assertEquals(testCarB, appModel.getCars().get(0));
     }
 
     @Test
@@ -83,7 +83,7 @@ public class ReadLimitCarCommandTest {
 
         AppModel appModel = new AppModel(testAppCars);
 
-        Car testCarB = new CarBuilder()
+        Car carB = new CarBuilder()
             .setCarModel("AE86")
             .setCarProducer("Toyota")
             .setCarPrice(100_000)
@@ -94,7 +94,7 @@ public class ReadLimitCarCommandTest {
         when(carRepository.read(any(Path.class), any(), anyInt(), anyInt()))
             .thenAnswer(invocation -> {
                 List<Car> page = (List<Car>) invocation.getArgument(1);
-                page.add(testCarB);
+                page.add(carB);
                 return 1;
             });
 
@@ -103,8 +103,9 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n1\nn\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(2);
-        assertThat(appModel.getCars()).containsExactly(carA, testCarB);
+        assertEquals(2, appModel.getCars().size());
+        assertEquals(carA, appModel.getCars().get(0));
+        assertEquals(carB, appModel.getCars().get(1));
     }
 
     @Test
@@ -158,8 +159,9 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n1\nn\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(2);
-        assertThat(appModel.getCars()).containsExactly(carA, testCarB);
+        assertEquals(2, appModel.getCars().size());
+        assertEquals(carA, appModel.getCars().get(0));
+        assertEquals(testCarB, appModel.getCars().get(1));
 
         when(carRepository.read(any(Path.class), any(), anyInt(), anyInt()))
             .thenAnswer(invocation -> {
@@ -172,8 +174,11 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n2\nn\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(4);
-        assertThat(appModel.getCars()).containsExactly(carA, testCarB, testCarC, testCarD);
+        assertEquals(4, appModel.getCars().size());
+        assertEquals(carA, appModel.getCars().get(0));
+        assertEquals(testCarB, appModel.getCars().get(1));
+        assertEquals(testCarC, appModel.getCars().get(2));
+        assertEquals(testCarD, appModel.getCars().get(3));
 
         when(carRepository.read(any(Path.class), any(), anyInt(), anyInt()))
             .thenAnswer(invocation -> {
@@ -185,8 +190,12 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n1\nn\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(5);
-        assertThat(appModel.getCars()).containsExactly(carA, testCarB, testCarC, testCarD, testCarE);
+        assertEquals(5, appModel.getCars().size());
+        assertEquals(carA, appModel.getCars().get(0));
+        assertEquals(testCarB, appModel.getCars().get(1));
+        assertEquals(testCarC, appModel.getCars().get(2));
+        assertEquals(testCarD, appModel.getCars().get(3));
+        assertEquals(testCarE, appModel.getCars().get(4));
     }
 
     @Test
@@ -240,8 +249,8 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n1\ny\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(1);
-        assertThat(appModel.getCars()).containsExactly(testCarB);
+        assertEquals(1, appModel.getCars().size());
+        assertEquals(testCarB, appModel.getCars().get(0));
 
         when(carRepository.read(any(Path.class), any(), anyInt(), anyInt()))
             .thenAnswer(invocation -> {
@@ -254,8 +263,9 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n2\ny\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(2);
-        assertThat(appModel.getCars()).containsExactly(testCarC, testCarD);
+        assertEquals(2, appModel.getCars().size());
+        assertEquals(testCarC, appModel.getCars().get(0));
+        assertEquals(testCarD, appModel.getCars().get(1));
 
         when(carRepository.read(any(Path.class), any(), anyInt(), anyInt()))
             .thenAnswer(invocation -> {
@@ -267,7 +277,7 @@ public class ReadLimitCarCommandTest {
         feedInput("/test\n1\ny\n");
         readLimitCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(1);
-        assertThat(appModel.getCars()).containsExactly(testCarE);
+        assertEquals(1, appModel.getCars().size());
+        assertEquals(testCarE, appModel.getCars().get(0));
     }
 }

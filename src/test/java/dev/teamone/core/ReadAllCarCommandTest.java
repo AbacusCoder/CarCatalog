@@ -6,7 +6,8 @@ import dev.teamone.repository.CarRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.io.IOException;
@@ -64,8 +65,8 @@ public class ReadAllCarCommandTest {
 
         readAllCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(1);
-        assertThat(appModel.getCars()).containsExactly(testCarB);
+        assertEquals(1, appModel.getCars().size());
+        assertEquals(testCarB, appModel.getCars().get(0));
     }
 
     @Test
@@ -90,13 +91,13 @@ public class ReadAllCarCommandTest {
 
         List<Car> testOutputCars = new ArrayList<>();
 
-        Car testCarB = new CarBuilder()
+        Car CarB = new CarBuilder()
             .setCarModel("AE86")
             .setCarProducer("Toyota")
             .setCarPrice(100_000)
             .build();
 
-        testOutputCars.add(testCarB);
+        testOutputCars.add(CarB);
 
         when(carRepository.readAll(path)).thenReturn(testOutputCars);
 
@@ -104,7 +105,8 @@ public class ReadAllCarCommandTest {
 
         readAllCarCommand.execute();
 
-        assertThat(appModel.getCars()).hasSize(2);
-        assertThat(appModel.getCars()).containsExactly(carA, testCarB);
+        assertEquals(2, appModel.getCars().size());
+        assertEquals(carA, appModel.getCars().get(0));
+        assertEquals(CarB, appModel.getCars().get(1));
     }
 }
