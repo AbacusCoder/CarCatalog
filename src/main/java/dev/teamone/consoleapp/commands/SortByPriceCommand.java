@@ -20,8 +20,8 @@ public class SortByPriceCommand implements AppComand {
 
     @Override
     public void execute() {
-        var sortByPrice = new BubbleSortWithComparator(appModel);
-        sortByPrice.BubbleSort(appModel.getCars(), Comparator
+        var sortByPrice = new BubbleSortWithComparator();
+        sortByPrice.bubbleSort(appModel.getCars(), Comparator
                 .comparing(Car::price)
                 .thenComparing(Car::producer, String.CASE_INSENSITIVE_ORDER)
                 .thenComparing(Car::model, String.CASE_INSENSITIVE_ORDER));

@@ -1,12 +1,12 @@
-package dev.teamone.core;
+package dev.teamone.consoleapp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 
+import dev.teamone.core.AppModel;
 import org.junit.jupiter.api.Test;
-import dev.teamone.consoleapp.CustomCarList;
 import dev.teamone.consoleapp.commands.GenerateRandomCarsCommand;
 
 

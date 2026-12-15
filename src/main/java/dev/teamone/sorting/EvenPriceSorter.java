@@ -20,7 +20,7 @@ public class EvenPriceSorter {
             }
         }
 
-        evenPriceCars.sort(Comparator.comparingInt(Car::price));
+        BubbleSortWithComparator.bubbleSort(evenPriceCars, Comparator.comparingInt(Car::price));
 
         for (int i = 0; i < evenPricePositions.size(); i++) {
             cars.set(evenPricePositions.get(i), evenPriceCars.get(i));

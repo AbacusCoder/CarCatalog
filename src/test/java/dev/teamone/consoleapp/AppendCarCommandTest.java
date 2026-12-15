@@ -1,4 +1,4 @@
-package dev.teamone.core;
+package dev.teamone.consoleapp;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
@@ -13,10 +13,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
 
+import dev.teamone.core.AppModel;
+import dev.teamone.core.Car;
+import dev.teamone.core.CarBuilder;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
-
-import dev.teamone.consoleapp.CustomCarList;
 import dev.teamone.consoleapp.commands.AppendCarCommand;
 import dev.teamone.repository.CarRepository;
 

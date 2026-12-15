@@ -1,18 +1,10 @@
 package dev.teamone.sorting;
 import java.util.Comparator;
 import java.util.List;
-import dev.teamone.core.AppModel;
-import dev.teamone.core.Car;
 
 public class BubbleSortWithComparator {
-    private final AppModel appModel;
 
-    public BubbleSortWithComparator(AppModel appModel) {
-        this.appModel = appModel;
-    }
-
-
-    public static <T> void BubbleSort(List<T> list, Comparator<? super T> comparator) {
+    public static <T> void bubbleSort(List<T> list, Comparator<? super T> comparator) {
         int n=list.size();
         for (int i = 0; i < n - 1; i++) {
             boolean swapped = false;

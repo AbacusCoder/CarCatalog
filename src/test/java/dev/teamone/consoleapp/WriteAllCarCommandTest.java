@@ -1,4 +1,4 @@
-package dev.teamone.core;
+package dev.teamone.consoleapp;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
@@ -13,14 +13,15 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
 
+import dev.teamone.core.AppModel;
+import dev.teamone.core.Car;
+import dev.teamone.core.CarBuilder;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
-
-import dev.teamone.consoleapp.CustomCarList;
-import dev.teamone.consoleapp.commands.AppendAllCarCommand;
+import dev.teamone.consoleapp.commands.WriteAllCarCommand;
 import dev.teamone.repository.CarRepository;
 
-public class AppendAllCarCommandTest {
+public class WriteAllCarCommandTest {
 
     private final InputStream originalIn = System.in;
 
@@ -34,7 +35,7 @@ public class AppendAllCarCommandTest {
     }
 
     @Test
-    public void testExecute_verifyAppendAll() throws IOException {
+    public void testExecute_verifyWriteAll() throws IOException {
         Car carA = new CarBuilder()
             .setCarModel("MMM")
             .setCarProducer("LADA")
@@ -49,11 +50,11 @@ public class AppendAllCarCommandTest {
         testList.add(carA);
         AppModel appModel = new AppModel(testList);
 
-        AppendAllCarCommand appendAll = new AppendAllCarCommand(repository, appModel);
+        WriteAllCarCommand writeAll = new WriteAllCarCommand(repository, appModel);
 
-        appendAll.execute();
+        writeAll.execute();
 
-        verify(repository).appendAll(Path.of("/test"), testList);
+        verify(repository).writeAll(Path.of("/test"), testList);
     }
 
     @Test
@@ -61,7 +62,7 @@ public class AppendAllCarCommandTest {
         feedInput("/test\n");
 
         CarRepository repository = mock(CarRepository.class);
-        doThrow(new IOException("test")).when(repository).appendAll(any(), any());
+        doThrow(new IOException("test")).when(repository).writeAll(any(), any());
 
         Car carA = new CarBuilder()
             .setCarModel("MMM")
@@ -74,11 +75,11 @@ public class AppendAllCarCommandTest {
 
         AppModel appModel = new AppModel(testList);
 
-        AppendAllCarCommand appendAll = new AppendAllCarCommand(repository, appModel);
+        WriteAllCarCommand writeAll = new WriteAllCarCommand(repository, appModel);
 
-        appendAll.execute();
+        writeAll.execute();
 
-        verify(repository).appendAll(any(), any());
+        verify(repository).writeAll(any(), any());
     }
 
     @Test
@@ -91,10 +92,10 @@ public class AppendAllCarCommandTest {
 
         AppModel appModel = new AppModel(testList);
 
-        AppendAllCarCommand appendAll = new AppendAllCarCommand(repository, appModel);
+        WriteAllCarCommand writeAll = new WriteAllCarCommand(repository, appModel);
 
-        appendAll.execute();
+        writeAll.execute();
 
-        verify(repository, never()).appendAll(any(), any());
+        verify(repository, never()).writeAll(any(), any());
     }
 }
