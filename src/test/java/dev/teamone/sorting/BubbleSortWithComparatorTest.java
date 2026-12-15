@@ -5,8 +5,6 @@ import dev.teamone.consoleapp.commands.SortByProducerCommand;
 import dev.teamone.consoleapp.commands.SortByPriceCommand;
 import dev.teamone.core.AppModel;
 import dev.teamone.core.Car;
-import dev.teamone.sorting.BubbleSortWithComparator;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -53,7 +51,7 @@ public class BubbleSortWithComparatorTest {
 
         appModel = new AppModel(cars);
 
-        bubbleSort = new BubbleSortWithComparator(appModel);
+        bubbleSort = new BubbleSortWithComparator();
         sortPrice = new SortByPriceCommand(appModel);
         sortModel = new SortByModelCommand(appModel);
         sortProducer = new SortByProducerCommand(appModel);
@@ -68,31 +66,31 @@ public class BubbleSortWithComparatorTest {
 
     @Test
     public void canSortNumbersList() {
-        BubbleSortWithComparator.BubbleSort(numbers, numberComparator);
+        BubbleSortWithComparator.bubbleSort(numbers, numberComparator);
         assertEquals(List.of(1, 2, 5, 7, 9), numbers);
     }
 
     @Test
     public void canSortAlreadySortedNumbersList() {
-        BubbleSortWithComparator.BubbleSort(alreadySortedNumbers, numberComparator);
+        BubbleSortWithComparator.bubbleSort(alreadySortedNumbers, numberComparator);
         assertEquals(List.of(1, 2, 3, 4, 5), alreadySortedNumbers);
     }
 
     @Test
     public void canSortReversedNumbersList() {
-        BubbleSortWithComparator.BubbleSort(reversedNumbers, numberComparator);
+        BubbleSortWithComparator.bubbleSort(reversedNumbers, numberComparator);
         assertEquals(List.of(1, 2, 3, 4, 5), reversedNumbers);
     }
 
     @Test
     public void canSortDuplicatedNumbersList() {
-        BubbleSortWithComparator.BubbleSort(duplicatedNumbers, numberComparator);
+        BubbleSortWithComparator.bubbleSort(duplicatedNumbers, numberComparator);
         assertEquals(List.of(1, 1, 2, 3, 3), duplicatedNumbers);
     }
 
     @Test
     public void canSortEmptyList() {
-        BubbleSortWithComparator.BubbleSort(emptyList, numberComparator);
+        BubbleSortWithComparator.bubbleSort(emptyList, numberComparator);
         assertEquals(List.of(), emptyList);
     }
 

@@ -23,8 +23,8 @@ public class SortByModelCommand implements AppComand {
 
     @Override
     public void execute() {
-        var sortByModel = new BubbleSortWithComparator(appModel);
-        sortByModel.BubbleSort(appModel.getCars(), Comparator
+        var sortByModel = new BubbleSortWithComparator();
+        sortByModel.bubbleSort(appModel.getCars(), Comparator
                 .comparing(Car::model, String.CASE_INSENSITIVE_ORDER)
                 .thenComparing(Car::producer, String.CASE_INSENSITIVE_ORDER)
                 .thenComparingInt(Car::price));
