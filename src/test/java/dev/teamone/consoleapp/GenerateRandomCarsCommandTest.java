@@ -6,6 +6,7 @@ import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 
 import dev.teamone.core.AppModel;
+import dev.teamone.customlist.CustomCarList;
 import org.junit.jupiter.api.Test;
 import dev.teamone.consoleapp.commands.GenerateRandomCarsCommand;
 

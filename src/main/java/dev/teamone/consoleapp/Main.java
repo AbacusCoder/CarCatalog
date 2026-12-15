@@ -4,6 +4,7 @@ import dev.teamone.consoleapp.commands.*;
 import dev.teamone.core.AppModel;
 import dev.teamone.core.CarValidator;
 import dev.teamone.core.CarValidatorImpl;
+import dev.teamone.customlist.CustomCarList;
 import dev.teamone.repository.CarFileRepository;
 
 public class Main {

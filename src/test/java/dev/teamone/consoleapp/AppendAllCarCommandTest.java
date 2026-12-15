@@ -16,6 +16,7 @@ import java.util.List;
 import dev.teamone.core.AppModel;
 import dev.teamone.core.Car;
 import dev.teamone.core.CarBuilder;
+import dev.teamone.customlist.CustomCarList;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import dev.teamone.consoleapp.commands.AppendAllCarCommand;
