@@ -15,7 +15,7 @@ public class CountByPriceCommand implements AppComand {
     }
     @Override
     public String getDescription() {
-        return "Посчитать автомобили";
+        return "Посчитать автомобили в ценовом сегменте";
     }
 
     @Override

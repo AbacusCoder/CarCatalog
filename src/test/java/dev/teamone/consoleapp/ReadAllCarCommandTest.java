@@ -1,6 +1,9 @@
-package dev.teamone.core;
+package dev.teamone.consoleapp;
 
 import dev.teamone.consoleapp.commands.ReadAllCarCommand;
+import dev.teamone.core.AppModel;
+import dev.teamone.core.Car;
+import dev.teamone.core.CarBuilder;
 import dev.teamone.repository.CarRepository;
 
 import org.junit.jupiter.api.AfterEach;
